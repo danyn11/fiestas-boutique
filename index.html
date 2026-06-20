@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiestas Boutique | Eventos, Decoración y Alquiler en Choloma</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons para detalles visuales de lujo -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Configuración de colores personalizados de Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              50: '#fbf8f1',
+              100: '#f5edd8',
+              200: '#ebd9b1',
+              300: '#dec081',
+              400: '#c9a35f', // Color dorado insignia
+              500: '#bd924c',
+              600: '#a3773b',
+              700: '#835b2e',
+              800: '#644425',
+              900: '#48311d',
+            },
+            dark: {
+              DEFAULT: '#080808',
+              card: '#121212',
+              input: '#1a1a1a',
+              border: '#2a261f'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Efectos de brillo dorado personalizados */
+    .gold-glow {
+      box-shadow: 0 0 20px rgba(201, 163, 95, 0.15);
+    }
+    .gold-glow-hover:hover {
+      box-shadow: 0 0 30px rgba(201, 163, 95, 0.35);
+    }
+    .text-shadow-gold {
+      text-shadow: 0 2px 10px rgba(201, 163, 95, 0.3);
+    }
+    /* Barra de desplazamiento elegante */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080808;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c9a35f;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ebd9b1;
+    }
+  </style>
+</head>
+
+<body class="bg-dark text-gray-200 font-sans selection:bg-gold-400 selection:text-black">
+
+  <!-- Cabecera de Navegación -->
+  <header class="bg-dark/95 border-b border-dark-border backdrop-blur-md sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Monograma refinado en lugar de imagen física -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full border border-gold-400 flex items-center justify-center font-serif text-gold-400 font-bold text-lg group-hover:bg-gold-400 group-hover:text-black transition-all duration-500">
+          FB
+        </div>
+        <span class="font-serif text-xl sm:text-2xl tracking-widest text-gold-400 uppercase font-semibold">
+          Fiestas Boutique
+        </span>
+      </a>
+
+      <!-- Menú de navegación en escritorio -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#inicio" class="text-sm font-medium tracking-wider uppercase hover:text-gold-400 transition-colors">Inicio</a>
+        <a href="#servicios" class="text-sm font-medium tracking-wider uppercase hover:text-gold-400 transition-colors">Servicios</a>
+        <a href="#galeria" class="text-sm font-medium tracking-wider uppercase hover:text-gold-400 transition-colors">Galería</a>
+        <a href="#paquetes" class="text-sm font-medium tracking-wider uppercase hover:text-gold-400 transition-colors">Paquetes</a>
+        <a href="#contacto" class="text-sm font-medium tracking-wider uppercase hover:text-gold-400 transition-colors">Reservar</a>
+        <a href="#ubicacion" class="text-sm font-medium tracking-wider uppercase hover:text-gold-400 transition-colors">Ubicación</a>
+      </nav>
+
+      <!-- Botón de acción para presupuestos rápidos -->
+      <div class="hidden md:block">
+        <a href="#contacto" class="bg-gold-400 hover:bg-white text-black font-semibold text-xs tracking-wider uppercase px-5 py-2.5 rounded-full transition-all duration-300 gold-glow">
+          Presupuesto Libre
+        </a>
+      </div>
+
+      <!-- Botón de Menú Móvil -->
+      <button id="menu-btn" class="md:hidden text-gold-400 focus:outline-none p-2" aria-label="Abrir Menú">
+        <i class="fa-solid fa-bars text-2xl"></i>
+      </button>
+    </div>
+
+    <!-- Cajón del menú de navegación móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-dark border-b border-dark-border py-4 px-6 flex flex-col gap-4">
+      <a href="#inicio" class="mobile-link text-base font-medium tracking-wider uppercase py-2 hover:text-gold-400 transition-colors">Inicio</a>
+      <a href="#servicios" class="mobile-link text-base font-medium tracking-wider uppercase py-2 hover:text-gold-400 transition-colors">Servicios</a>
+      <a href="#galeria" class="mobile-link text-base font-medium tracking-wider uppercase py-2 hover:text-gold-400 transition-colors">Galería</a>
+      <a href="#paquetes" class="mobile-link text-base font-medium tracking-wider uppercase py-2 hover:text-gold-400 transition-colors">Paquetes</a>
+      <a href="#contacto" class="mobile-link text-base font-medium tracking-wider uppercase py-2 hover:text-gold-400 transition-colors">Reservar</a>
+      <a href="#ubicacion" class="mobile-link text-base font-medium tracking-wider uppercase py-2 hover:text-gold-400 transition-colors">Ubicación</a>
+      <a href="#contacto" class="bg-gold-400 text-black text-center font-bold tracking-wider uppercase py-3 rounded-full mt-2">
+        Presupuesto Libre
+      </a>
+    </div>
+  </header>
+
+  <!-- Sección Hero -->
+  <section id="inicio" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-20">
+    <!-- Imagen de fondo de alta gama (Diseño de evento elegante) -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1920&q=80" 
+           alt="Decoración elegante de eventos" 
+           class="w-full h-full object-cover object-center filter brightness-[0.22] scale-105 transition-all duration-1000">
+      <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-dark/50"></div>
+    </div>
+
+    <!-- Contenido Principal Hero -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+      <span class="inline-block border border-gold-400/50 px-4 py-1.5 rounded-full text-gold-400 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-6 bg-gold-900/20 backdrop-blur-sm">
+        <i class="fa-solid fa-star mr-2"></i>Decoraciones Exclusivas en Choloma
+      </span>
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-shadow-gold text-gold-400 tracking-wide mb-6 leading-tight">
+        Haz de tu evento un <br><span class="text-white italic font-normal">momento inolvidable</span>
+      </h1>
+      <p class="text-gray-300 text-lg sm:text-2xl max-w-3xl mx-auto font-light leading-relaxed mb-10">
+        En <strong class="text-gold-300 font-medium">Fiestas Boutique</strong> diseñamos experiencias mágicas con decoración personalizada, alquiler de mobiliario y un montaje impecable.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contacto" class="w-full sm:w-auto bg-gold-400 hover:bg-white text-black font-bold tracking-wider uppercase px-8 py-4 rounded-full transition-all duration-300 gold-glow transform hover:-translate-y-1">
+          Solicitar Cotización <i class="fa-solid fa-arrow-right ml-2"></i>
+        </a>
+        <a href="#servicios" class="w-full sm:w-auto border border-white/20 hover:border-gold-400/50 hover:bg-white/5 text-white font-semibold tracking-wider uppercase px-8 py-4 rounded-full transition-all duration-300">
+          Explorar Servicios
+        </a>
+      </div>
+    </div>
+
+    <!-- Separador decorativo inferior -->
+    <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-dark to-transparent pointer-events-none"></div>
+  </section>
+
+  <!-- Sección de Servicios -->
+  <section id="servicios" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 border-t border-white/5">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="text-gold-400 text-xs font-semibold tracking-widest uppercase block mb-3">Qué Hacemos</span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-wide text-white">Nuestros Servicios Exclusivos</h2>
+      <div class="w-20 h-[2px] bg-gold-400 mx-auto mt-4 mb-6"></div>
+      <p class="text-gray-400 text-base sm:text-lg font-light">Transformamos ideas en realidades sofisticadas. Ofrecemos cobertura total desde los detalles decorativos hasta la infraestructura.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Tarjeta 1 -->
+      <div class="card p-8 group">
+        <div class="w-14 h-14 rounded-full bg-gold-900/20 border border-gold-400/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:bg-gold-400 group-hover:text-black transition-all duration-500">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <h3 class="font-serif text-2xl text-gold-400 font-bold mb-4">Decoración Creativa</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Letreros de neón, arcos orgánicos de globos, mamparas decorativas y arreglos florales a tu gusto.</p>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="card p-8 group">
+        <div class="w-14 h-14 rounded-full bg-gold-900/20 border border-gold-400/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:bg-gold-400 group-hover:text-black transition-all duration-500">
+          <i class="fa-solid fa-chair"></i>
+        </div>
+        <h3 class="font-serif text-2xl text-gold-400 font-bold mb-4">Alquiler de Mobiliario</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Mesas rectangulares e imperiales, sillas cómodas, mantelería boutique y finos accesorios para vajilla.</p>
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div class="card p-8 group">
+        <div class="w-14 h-14 rounded-full bg-gold-900/20 border border-gold-400/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:bg-gold-400 group-hover:text-black transition-all duration-500">
+          <i class="fa-solid fa-truck-ramp-box"></i>
+        </div>
+        <h3 class="font-serif text-2xl text-gold-400 font-bold mb-4">Montaje Completo</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Instalamos todo con precisión y lo retiramos de forma puntual al finalizar, garantizándote cero estrés.</p>
+      </div>
+
+      <!-- Tarjeta 4 -->
+      <div class="card p-8 group">
+        <div class="w-14 h-14 rounded-full bg-gold-900/20 border border-gold-400/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:bg-gold-400 group-hover:text-black transition-all duration-500">
+          <i class="fa-solid fa-gem"></i>
+        </div>
+        <h3 class="font-serif text-2xl text-gold-400 font-bold mb-4">Eventos Temáticos</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Diseños específicos basados en paletas de colores exclusivas, temáticas infantiles, XV años y bodas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería Real basada en Facebook -->
+  <section id="galeria" class="bg-black/40 py-24 border-t border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-gold-400 text-xs font-semibold tracking-widest uppercase block mb-3">Inspiración visual</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-wide text-white">Galería de Eventos Reales</h2>
+        <div class="w-20 h-[2px] bg-gold-400 mx-auto mt-4 mb-6"></div>
+        <p class="text-gray-400 text-sm sm:text-base">
+          Estos son ejemplos directos de las decoraciones, arcos y estructuras reales que publicamos en nuestra comunidad de Facebook.
+        </p>
+      </div>
+
+      <!-- Botones de Filtro -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <button onclick="filtrarGaleria('todos')" class="filter-btn active bg-gold-400 text-black px-6 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-300">Todos</button>
+        <button onclick="filtrarGaleria('cumpleanos')" class="filter-btn border border-white/10 text-white hover:border-gold-400/50 px-6 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-300">Quinceaños y Cumpleaños</button>
+        <button onclick="filtrarGaleria('bodas')" class="filter-btn border border-white/10 text-white hover:border-gold-400/50 px-6 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-300">Bodas Civiles / Salón</button>
+        <button onclick="filtrarGaleria('babyshower')" class="filter-btn border border-white/10 text-white hover:border-gold-400/50 px-6 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-300">Baby Showers</button>
+        <button onclick="filtrarGaleria('mobiliario')" class="filter-btn border border-white/10 text-white hover:border-gold-400/50 px-6 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-300">Mobiliario / Alquiler</button>
+      </div>
+
+      <!-- Cuadrícula de Imágenes de la Galería -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Elemento 1 (Cumpleaños / Globos) -->
+        <div class="gallery-item cumpleanos relative overflow-hidden rounded-2xl border border-dark-border group cursor-pointer" onclick="abrirLightbox(0)">
+          <img src="cumpleaños.jpg" alt="Cumpleaños y XV Años" class="w-full h-72 object-cover object-center group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute top-3 right-3 bg-blue-600 text-white text-xs px-3 py-1.5 rounded-full font-bold flex items-center gap-1.5 z-10 shadow-lg">
+            <i class="fa-brands fa-facebook-f"></i> Facebook Real
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+            <span class="text-gold-400 text-xs font-semibold uppercase tracking-wider mb-1">Cumpleaños / XV Años</span>
+            <h4 class="font-serif text-lg text-white font-bold">Decoración Princesas Disney</h4>
+          </div>
+        </div>
+
+        <!-- Elemento 2 (Bodas) -->
+        <div class="gallery-item bodas relative overflow-hidden rounded-2xl border border-dark-border group cursor-pointer" onclick="abrirLightbox(1)">
+          <img src="boda.jpg" alt="Boda civil" class="w-full h-72 object-cover object-center group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute top-3 right-3 bg-blue-600 text-white text-xs px-3 py-1.5 rounded-full font-bold flex items-center gap-1.5 z-10 shadow-lg">
+            <i class="fa-brands fa-facebook-f"></i> Facebook Real
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+            <span class="text-gold-400 text-xs font-semibold uppercase tracking-wider mb-1">Bodas al Aire Libre / Salón</span>
+            <h4 class="font-serif text-lg text-white font-bold">Ramo y Decoración Nupcial</h4>
+          </div>
+        </div>
+
+        <!-- Elemento 3 (Baby Showers) -->
+        <div class="gallery-item babyshower relative overflow-hidden rounded-2xl border border-dark-border group cursor-pointer" onclick="abrirLightbox(2)">
+          <img src="babyshower.jpg" alt="Baby shower" class="w-full h-72 object-cover object-center group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute top-3 right-3 bg-blue-600 text-white text-xs px-3 py-1.5 rounded-full font-bold flex items-center gap-1.5 z-10 shadow-lg">
+            <i class="fa-brands fa-facebook-f"></i> Facebook Real
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+            <span class="text-gold-400 text-xs font-semibold uppercase tracking-wider mb-1">Baby Shower / Bautizo</span>
+            <h4 class="font-serif text-lg text-white font-bold">Decoración Rosa con Globos y Mariposas</h4>
+          </div>
+        </div>
+
+        <!-- Elemento 4 (Mobiliario) -->
+        <div class="gallery-item mobiliario relative overflow-hidden rounded-2xl border border-dark-border group cursor-pointer" onclick="abrirLightbox(3)">
+          <img src="alquileres.jpg" alt="Alquiler de mobiliario" class="w-full h-72 object-cover object-center group-hover:scale-110 transition-transform duration-700">
+          <div class="absolute top-3 right-3 bg-blue-600 text-white text-xs px-3 py-1.5 rounded-full font-bold flex items-center gap-1.5 z-10 shadow-lg">
+            <i class="fa-brands fa-facebook-f"></i> Facebook Real
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+            <span class="text-gold-400 text-xs font-semibold uppercase tracking-wider mb-1">Alquiler de Mobiliario</span>
+            <h4 class="font-serif text-lg text-white font-bold">Montaje al Aire Libre y Sillas Doradas</h4>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Enlace directo para ver todo en Facebook -->
+      <div class="text-center mt-12">
+        <a href="https://www.facebook.com/fiestasboutique" target="_blank" class="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-xl hover:-translate-y-1">
+          <i class="fa-brands fa-facebook-f text-lg"></i> Ver Todo el Catálogo en Facebook
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visualizador Lightbox de Imágenes -->
+  <div id="lightbox" class="fixed inset-0 bg-black/95 z-50 hidden flex flex-col justify-center items-center p-4">
+    <button onclick="cerrarLightbox()" class="absolute top-6 right-6 text-white hover:text-gold-400 text-3xl focus:outline-none" aria-label="Cerrar Imagen">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    
+    <div class="relative max-w-4xl w-full max-h-[80vh] flex justify-center items-center">
+      <button onclick="cambiarImagen(-1)" class="absolute left-4 text-white hover:text-gold-400 text-3xl p-3 focus:outline-none" aria-label="Anterior">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      
+      <img id="lightbox-img" src="" alt="Vista ampliada" class="max-w-full max-h-[75vh] object-contain rounded-lg border border-white/10 animate-fade-in">
+      
+      <button onclick="cambiarImagen(1)" class="absolute right-4 text-white hover:text-gold-400 text-3xl p-3 focus:outline-none" aria-label="Siguiente">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+    <div class="text-center mt-6">
+      <p id="lightbox-caption" class="font-serif text-xl text-gold-400 font-bold"></p>
+    </div>
+  </div>
+
+  <!-- Sección de Paquetes -->
+  <section id="paquetes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="text-gold-400 text-xs font-semibold tracking-widest uppercase block mb-3">La mejor opción</span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-wide text-white">Nuestros Paquetes</h2>
+      <div class="w-20 h-[2px] bg-gold-400 mx-auto mt-4 mb-6"></div>
+      <p class="text-gray-400 text-base sm:text-lg font-light">Estructuras pensadas para ajustarse a cada escala de celebración sin perder un ápice de elegancia.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Paquete 1 -->
+      <div class="card p-8 border border-white/5 relative flex flex-col justify-between group">
+        <div>
+          <h3 class="font-serif text-2xl text-white font-bold mb-2">Paquete Básico</h3>
+          <p class="text-gray-400 text-sm mb-6">Ideal para pequeñas reuniones en casa.</p>
+          <div class="text-3xl font-bold text-gold-400 mb-6 font-serif">L. 3,500 <span class="text-xs text-gray-400 font-sans font-light">/ base</span></div>
+          <div class="border-t border-white/5 pt-6 mb-8">
+            <ul class="space-y-3 text-sm text-gray-300">
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Decoración de mesa principal</li>
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Arco de globos de un solo tono</li>
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Accesorios y pedestales básicos</li>
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Montaje rápido estándar</li>
+            </ul>
+          </div>
+        </div>
+        <a href="#contacto" class="border border-gold-400/50 hover:bg-gold-400 hover:text-black text-gold-400 text-center font-bold tracking-wider uppercase py-3.5 rounded-full transition-all duration-300 text-xs">
+          Seleccionar Plan
+        </a>
+      </div>
+
+      <!-- Paquete 2 (El más vendido) -->
+      <div class="card p-8 border-2 border-gold-400 relative flex flex-col justify-between gold-glow bg-[#151310] transform scale-105 md:-translate-y-2">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold-400 text-black text-xs font-extrabold tracking-widest uppercase py-1 px-4 rounded-full">
+          Recomendado
+        </div>
+        <div>
+          <h3 class="font-serif text-2xl text-white font-bold mb-2">Paquete Especial</h3>
+          <p class="text-gold-200 text-sm mb-6">Montaje decorativo perfecto para cumpleaños temáticos y aniversarios.</p>
+          <div class="text-4xl font-bold text-gold-400 mb-6 font-serif">L. 7,500 <span class="text-xs text-gray-300 font-sans font-light">/ base</span></div>
+          <div class="border-t border-gold-400/20 pt-6 mb-8">
+            <ul class="space-y-3 text-sm text-gray-200">
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Decoración temática completa</li>
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Montaje de mesa + pared trasera</li>
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Letrero personalizado o neón</li>
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Arcos de globos de diseño orgánico</li>
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Detalles florales integrados</li>
+            </ul>
+          </div>
+        </div>
+        <a href="#contacto" class="bg-gold-400 hover:bg-white text-black text-center font-bold tracking-wider uppercase py-3.5 rounded-full transition-all duration-300 text-xs">
+          Seleccionar Plan
+        </a>
+      </div>
+
+      <!-- Paquete 3 -->
+      <div class="card p-8 border border-white/5 relative flex flex-col justify-between group">
+        <div>
+          <h3 class="font-serif text-2xl text-white font-bold mb-2">Paquete Premium</h3>
+          <p class="text-gray-400 text-sm mb-6">Bodas Civiles, XV Años y Banquetes elegantes.</p>
+          <div class="text-3xl font-bold text-gold-400 mb-6 font-serif">L. 15,000 <span class="text-xs text-gray-400 font-sans font-light">/ base</span></div>
+          <div class="border-t border-white/5 pt-6 mb-8">
+            <ul class="space-y-3 text-sm text-gray-300">
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Decoración integral ilimitada</li>
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Mobiliario de alta gama incluido</li>
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Arreglos florales naturales de lujo</li>
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Iluminación de ambiente integrada</li>
+              <li class="flex items-center gap-3"><i class="fa-solid fa-check text-gold-400"></i> Planificación y montaje prioritario</li>
+            </ul>
+          </div>
+        </div>
+        <a href="#contacto" class="border border-gold-400/50 hover:bg-gold-400 hover:text-black text-gold-400 text-center font-bold tracking-wider uppercase py-3.5 rounded-full transition-all duration-300 text-xs">
+          Seleccionar Plan
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservación y Cotizador Interactivo -->
+  <section id="contacto" class="bg-black/30 border-t border-b border-white/5 py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+        
+        <!-- Izquierda: Texto e Información de Contacto -->
+        <div>
+          <span class="text-gold-400 text-xs font-semibold tracking-widest uppercase block mb-3">Reserva tu fecha</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-wide text-white mb-6">Calcula tu presupuesto al instante</h2>
+          <p class="text-gray-300 font-light leading-relaxed mb-8 text-base sm:text-lg">
+            Completa nuestro cotizador express interactivo. Selecciona tu paquete base de preferencia, añade los complementos que te gusten y obtendrás una estimación al instante lista para ser verificada por nosotros a través de WhatsApp.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-gold-900/10 border border-gold-400/20 flex items-center justify-center text-gold-400 text-lg shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Cobertura Completa</h4>
+                <p class="text-sm text-gray-400">Atendemos de manera principal en Choloma, Cortés, Honduras y sectores aledaños.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-gold-900/10 border border-gold-400/20 flex items-center justify-center text-gold-400 text-lg shrink-0">
+                <i class="fa-solid fa-calendar-check"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Reserva y Asegura tu Fecha</h4>
+                <p class="text-sm text-gray-400">Recomendamos separar tu día con anticipación para asegurar stock de mobiliario.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha: Formulario + Calculadora de Precios -->
+        <div class="bg-dark border border-dark-border p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-gold-400/5 rounded-full blur-3xl"></div>
+          
+          <h3 class="font-serif text-2xl text-gold-400 font-bold mb-6">Cotizador Express</h3>
+
+          <form onsubmit="procesarWhatsApp(); return false;" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="nombre" class="block text-xs font-medium uppercase tracking-wider text-gray-400 mb-2">Tu Nombre</label>
+                <input type="text" id="nombre" class="w-full bg-dark-input border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-gray-500 focus:border-gold-400 focus:ring-1 focus:ring-gold-400 focus:outline-none transition-all" placeholder="Ej. Alejandra Paz" required>
+              </div>
+              <div>
+                <label for="telefono" class="block text-xs font-medium uppercase tracking-wider text-gray-400 mb-2">Número de Teléfono</label>
+                <input type="tel" id="telefono" class="w-full bg-dark-input border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-gray-500 focus:border-gold-400 focus:ring-1 focus:ring-gold-400 focus:outline-none transition-all" placeholder="Ej. 9711-3417" required>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="evento" class="block text-xs font-medium uppercase tracking-wider text-gray-400 mb-2">Tipo de Evento</label>
+                <select id="evento" class="w-full bg-dark-input border border-white/10 rounded-xl px-4 py-3.5 text-white focus:border-gold-400 focus:ring-1 focus:ring-gold-400 focus:outline-none transition-all" required>
+                  <option value="">Selecciona tipo</option>
+                  <option>Cumpleaños / XV Años</option>
+                  <option>Boda Civil / Iglesia</option>
+                  <option>Baby Shower</option>
+                  <option>Bautizo / Primera Comunión</option>
+                  <option>Evento Corporativo</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+              <div>
+                <label for="fecha" class="block text-xs font-medium uppercase tracking-wider text-gray-400 mb-2">Fecha Estimada del Evento</label>
+                <input type="date" id="fecha" class="w-full bg-dark-input border border-white/10 rounded-xl px-4 py-3.5 text-white focus:border-gold-400 focus:ring-1 focus:ring-gold-400 focus:outline-none transition-all" required>
+              </div>
+            </div>
+
+            <div>
+              <label for="paquete" class="block text-xs font-medium uppercase tracking-wider text-gray-400 mb-2">Selecciona un Paquete Base</label>
+              <select id="paquete" onchange="calcularPrecio()" class="w-full bg-dark-input border border-white/10 rounded-xl px-4 py-3.5 text-gold-400 font-bold focus:border-gold-400 focus:ring-1 focus:ring-gold-400 focus:outline-none transition-all" required>
+                <option value="ninguno" data-precio="0">Personalizado (Solo extras / Alquileres)</option>
+                <option value="basico" data-precio="3500">Paquete Básico — L. 3,500</option>
+                <option value="especial" data-precio="7500" selected>Paquete Especial — L. 7,500</option>
+                <option value="premium" data-precio="15000">Paquete Premium — L. 15,000</option>
+              </select>
+            </div>
+
+            <!-- Extras Checkboxes -->
+            <div>
+              <span class="block text-xs font-medium uppercase tracking-wider text-gray-400 mb-3">Extras Adicionales Recomendados</span>
+              <div class="space-y-3">
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-white/5 hover:border-white/10 cursor-pointer select-none">
+                  <input type="checkbox" value="luces" data-costo="1200" onchange="calcularPrecio()" class="extra-checkbox rounded border-white/10 text-gold-400 focus:ring-gold-400">
+                  <div class="flex justify-between w-full text-sm">
+                    <span>Luces LED Neón Decorativas</span>
+                    <span class="text-gold-400 font-semibold">+ L. 1,200</span>
+                  </div>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-white/5 hover:border-white/10 cursor-pointer select-none">
+                  <input type="checkbox" value="dulces" data-costo="2500" onchange="calcularPrecio()" class="extra-checkbox rounded border-white/10 text-gold-400 focus:ring-gold-400">
+                  <div class="flex justify-between w-full text-sm">
+                    <span>Mesa de Dulces Completa</span>
+                    <span class="text-gold-400 font-semibold">+ L. 2,500</span>
+                  </div>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-white/5 hover:border-white/10 cursor-pointer select-none">
+                  <input type="checkbox" value="flores" data-costo="4000" onchange="calcularPrecio()" class="extra-checkbox rounded border-white/10 text-gold-400 focus:ring-gold-400">
+                  <div class="flex justify-between w-full text-sm">
+                    <span>Florería Natural Extra Premium</span>
+                    <span class="text-gold-400 font-semibold">+ L. 4,000</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="mensaje" class="block text-xs font-medium uppercase tracking-wider text-gray-400 mb-2">Detalles Adicionales del Evento</label>
+              <textarea id="mensaje" rows="3" class="w-full bg-dark-input border border-white/10 rounded-xl px-4 py-3.5 text-white placeholder-gray-500 focus:border-gold-400 focus:ring-1 focus:ring-gold-400 focus:outline-none transition-all resize-none" placeholder="Estilo de globos, colores preferidos, si requiere traslado, etc..." required></textarea>
+            </div>
+
+            <!-- Price Preview Card -->
+            <div class="bg-gold-400/5 border border-gold-400/20 p-5 rounded-2xl flex items-center justify-between">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-gray-400">Presupuesto Estimado</span>
+                <div class="text-xs text-gray-500 mt-1">*Sujeto a cambios del lugar</div>
+              </div>
+              <div id="precio-total" class="font-serif text-3xl font-extrabold text-gold-400">
+                L. 7,500
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-gold-400 hover:bg-white text-black font-extrabold tracking-wider uppercase py-4 rounded-xl transition-all duration-300 gold-glow flex items-center justify-center gap-3">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Enviar Cotización por WhatsApp
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Ubicación y Mapa Interactivo -->
+  <section id="ubicacion" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="text-gold-400 text-xs font-semibold tracking-widest uppercase block mb-3">Encuéntranos</span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-wide text-white mb-4">Nuestra Ubicación</h2>
+      <div class="w-20 h-[2px] bg-gold-400 mx-auto mt-4 mb-6"></div>
+      <p class="text-gray-300 text-base sm:text-lg font-light">
+        Nos encontramos en <strong class="text-gold-400 font-semibold">Choloma, Cortés, Honduras</strong>. Atendemos todos tus eventos corporativos y familiares con total cobertura logística dentro del departamento.
+      </p>
+    </div>
+
+    <!-- Fila del Mapa -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-24">
+      <div class="lg:col-span-2 rounded-3xl overflow-hidden border border-gold-400/20 shadow-2xl gold-glow h-96 relative">
+        <!-- Mapa interactivo de Choloma, Cortés, Honduras -->
+        <iframe
+          src="https://maps.google.com/maps?q=Choloma,%20Cort%C3%A9s,%20Honduras&t=&z=14&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full border-0 absolute inset-0"
+          loading="lazy"
+          allowfullscreen
+          title="Ubicación Fiestas Boutique en Choloma">
+        </iframe>
+      </div>
+      
+      <div class="bg-dark border border-dark-border p-8 rounded-3xl flex flex-col justify-between">
+        <div>
+          <h3 class="font-serif text-2xl text-gold-400 font-bold mb-4">Área de Cobertura</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-6">Ofrecemos logística completa para traslado de mobiliario y montaje estético a:</p>
+          
+          <ul class="space-y-4">
+            <li class="flex items-center gap-3 text-sm text-gray-200">
+              <span class="w-2 h-2 rounded-full bg-gold-400"></span> Choloma (Centro y Zonas Aledañas)
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-200">
+              <span class="w-2 h-2 rounded-full bg-gold-400"></span> San Pedro Sula
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-200">
+              <span class="w-2 h-2 rounded-full bg-gold-400"></span> Puerto Cortés
+            </li>
+            <li class="flex items-center gap-3 text-sm text-gray-200">
+              <span class="w-2 h-2 rounded-full bg-gold-400"></span> Villanueva, Lima, El Progreso
+            </li>
+          </ul>
+        </div>
+
+        <div class="border-t border-white/5 pt-6 mt-6">
+          <a href="#contacto" class="text-gold-400 text-xs font-bold uppercase tracking-wider hover:text-white transition-colors flex items-center gap-2">
+            Reservar una cita <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicadores de Desempeño (Vistas y Confianza) -->
+    <div id="estadisticas" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="card p-8 text-center bg-dark/50 border border-dark-border">
+        <h3 class="contador font-serif text-4xl sm:text-5xl font-bold text-gold-400 mb-2" data-numero="1500">0</h3>
+        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold">Vistas de Página</p>
+      </div>
+
+      <div class="card p-8 text-center bg-dark/50 border border-dark-border">
+        <h3 class="contador font-serif text-4xl sm:text-5xl font-bold text-gold-400 mb-2" data-numero="250">0</h3>
+        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold">Eventos Reales</p>
+      </div>
+
+      <div class="card p-8 text-center bg-dark/50 border border-dark-border">
+        <h3 class="contador font-serif text-4xl sm:text-5xl font-bold text-gold-400 mb-2" data-numero="98">0</h3>
+        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold">% Clientes Satisfechos</p>
+      </div>
+
+      <div class="card p-8 text-center bg-dark/50 border border-dark-border">
+        <h3 class="contador font-serif text-4xl sm:text-5xl font-bold text-gold-400 mb-2" data-numero="5">0</h3>
+        <p class="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold">Años de Logros</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas Frecuentes -->
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-24 border-t border-white/5">
+    <div class="text-center mb-16">
+      <span class="text-gold-400 text-xs font-semibold tracking-widest uppercase block mb-3">Preguntas frecuentes</span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-wide text-white">Todo lo que necesitas saber</h2>
+      <div class="w-20 h-[2px] bg-gold-400 mx-auto mt-4"></div>
+    </div>
+
+    <div class="space-y-4">
+      <!-- Pregunta 1 -->
+      <div class="border border-dark-border rounded-2xl overflow-hidden bg-dark/50 transition-colors duration-300">
+        <button onclick="toggleFaq(this)" class="w-full text-left p-6 flex justify-between items-center focus:outline-none">
+          <span class="font-semibold text-white">¿Con cuánta anticipación debo reservar mi fecha?</span>
+          <i class="fa-solid fa-chevron-down text-gold-400 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-content hidden max-h-0 overflow-hidden transition-all duration-300">
+          <p class="p-6 pt-0 text-sm text-gray-400 leading-relaxed">
+            Recomendamos reservar con un mínimo de 15 a 30 días de anticipación para asegurar stock de mobiliario y espacio en nuestra agenda. Para eventos urgentes o de menor escala, siempre puedes consultar disponibilidad en nuestro canal de WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pregunta 2 -->
+      <div class="border border-dark-border rounded-2xl overflow-hidden bg-dark/50 transition-colors duration-300">
+        <button onclick="toggleFaq(this)" class="w-full text-left p-6 flex justify-between items-center focus:outline-none">
+          <span class="font-semibold text-white">¿Los paquetes incluyen transporte e instalación?</span>
+          <i class="fa-solid fa-chevron-down text-gold-400 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-content hidden max-h-0 overflow-hidden transition-all duration-300">
+          <p class="p-6 pt-0 text-sm text-gray-400 leading-relaxed">
+            Nuestros servicios incluyen montaje estético y desmontaje del equipo decorado. Los costos de transporte y traslado de equipo se calculan de manera independiente según la ubicación de tu local o domicilio en el departamento de Cortés.
+          </p>
+        </div>
+      </div>
+
+      <!-- Pregunta 3 -->
+      <div class="border border-dark-border rounded-2xl overflow-hidden bg-dark/50 transition-colors duration-300">
+        <button onclick="toggleFaq(this)" class="w-full text-left p-6 flex justify-between items-center focus:outline-none">
+          <span class="font-semibold text-white">¿Cómo puedo personalizar el diseño de mi evento?</span>
+          <i class="fa-solid fa-chevron-down text-gold-400 transition-transform duration-300"></i>
+        </button>
+        <div class="faq-content hidden max-h-0 overflow-hidden transition-all duration-300">
+          <p class="p-6 pt-0 text-sm text-gray-400 leading-relaxed">
+            Al realizar tu cotización, puedes enviarnos referencias de colores, globos o diseños específicos que hayas visto en nuestra página de Facebook o en Pinterest. Nuestro equipo se encargará de realizar un diseño personalizado a tu gusto.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de Página Premium -->
+  <footer class="bg-black border-t border-dark-border text-gray-400 text-sm py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+      <!-- Columna 1 -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full border border-gold-400 flex items-center justify-center font-serif text-gold-400 font-bold text-base">
+            FB
+          </div>
+          <span class="font-serif text-lg tracking-widest text-gold-400 uppercase font-semibold">
+            Fiestas Boutique
+          </span>
+        </div>
+        <p class="text-xs leading-relaxed text-gray-500">
+          Especialistas en transformar espacios ordinarios en celebraciones boutique espectaculares en todo el Departamento de Cortés, Honduras.
+        </p>
+      </div>
+
+      <!-- Columna 2 -->
+      <div>
+        <h4 class="font-serif text-white font-bold tracking-wider uppercase text-sm mb-4">Navegación</h4>
+        <ul class="space-y-2.5 text-xs">
+          <li><a href="#inicio" class="hover:text-gold-400 transition-colors">Inicio</a></li>
+          <li><a href="#servicios" class="hover:text-gold-400 transition-colors">Servicios</a></li>
+          <li><a href="#galeria" class="hover:text-gold-400 transition-colors">Galería de Fotos</a></li>
+          <li><a href="#paquetes" class="hover:text-gold-400 transition-colors">Nuestros Paquetes</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 3 -->
+      <div>
+        <h4 class="font-serif text-white font-bold tracking-wider uppercase text-sm mb-4">Atención Directa</h4>
+        <ul class="space-y-2.5 text-xs">
+          <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-gold-400"></i> +504 9711-3417</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-gold-400"></i> Choloma, Cortés, Honduras</li>
+          <li class="flex items-center gap-2"><i class="fa-brands fa-facebook text-gold-400"></i> @fiestasboutique</li>
+        </ul>
+      </div>
+
+      <!-- Columna 4 -->
+      <div>
+        <h4 class="font-serif text-white font-bold tracking-wider uppercase text-sm mb-4">Horarios</h4>
+        <p class="text-xs leading-relaxed text-gray-500">
+          Lunes a Viernes:<br> 8:00 AM — 6:00 PM<br>
+          Sábados:<br> 9:00 AM — 4:00 PM
+        </p>
+      </div>
+    </div>
+
+    <!-- Derechos de Autor -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>&copy; 2026 Fiestas Boutique. Todos los derechos reservados.</p>
+      <div class="flex gap-6">
+        <a href="https://www.facebook.com/fiestasboutique" target="_blank" class="hover:text-gold-400 transition-colors text-lg" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://wa.me/50497113417?text=Hola%20Fiestas%20Boutique" target="_blank" class="hover:text-gold-400 transition-colors text-lg" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante de WhatsApp -->
+  <a href="https://wa.me/50497113417?text=Hola%20Fiestas%20Boutique,%20quiero%20más%20información%20sobre%20sus%20servicios." 
+     target="_blank" 
+     class="fixed bottom-6 right-6 z-40 bg-[#25D366] hover:bg-[#20ba5a] text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 group"
+     aria-label="Contactar por WhatsApp">
+    <i class="fa-brands fa-whatsapp text-3xl"></i>
+    <span class="absolute right-full mr-3 bg-black/80 text-white text-xs font-bold py-1.5 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
+      ¿Hablamos por WhatsApp?
+    </span>
+  </a>
+
+  <!-- Botón Flotante para volver arriba -->
+  <button id="back-to-top" class="fixed bottom-24 right-6 z-30 bg-gold-400 hover:bg-white text-black p-4 rounded-full shadow-2xl hidden flex items-center justify-center transition-all duration-300 hover:scale-110" aria-label="Volver arriba">
+    <i class="fa-solid fa-arrow-up text-xl"></i>
+  </button>
+
+  <script>
+    // Control de visibilidad del Menú Móvil
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      const icon = menuBtn.querySelector('i');
+      if (mobileMenu.classList.contains('hidden')) {
+        icon.classList.replace('fa-xmark', 'fa-bars');
+      } else {
+        icon.classList.add('fa-xmark');
+      }
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
+      });
+    });
+
+    // Control de Filtros de la Galería de Facebook
+    function filtrarGaleria(categoria) {
+      // Modifica clases de botones de filtro activos
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active', 'bg-gold-400', 'text-black'));
+      buttons.forEach(btn => btn.classList.add('border', 'border-white/10', 'text-white'));
+      
+      const currentBtn = event.currentTarget;
+      currentBtn.classList.remove('border', 'border-white/10', 'text-white');
+      currentBtn.classList.add('active', 'bg-gold-400', 'text-black');
+
+      // Mostrar/ocultar elementos filtrados
+      const items = document.querySelectorAll('.gallery-item');
+      items.forEach(item => {
+        if (categoria === 'todos') {
+          item.classList.remove('hidden');
+        } else {
+          if (item.classList.contains(categoria)) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    // Sistema interactivo de Lightbox
+    let actualLightboxIndex = 0;
+    const imagenesGaleria = [
+      { src: "cumpleaños.jpg", caption: "Decoración Princesas Disney (XV Años / Cumpleaños)" },
+      { src: "boda.jpg", caption: "Ramo y Decoración Nupcial en Exteriores" },
+      { src: "babyshower.jpg", caption: "Montaje Temático de Baby Shower Rosa con Mariposas" },
+      { src: "alquileres.jpg", caption: "Alquiler y Montaje al Aire Libre con Sillas Doradas" }
+    ];
+
+    function abrirLightbox(index) {
+      actualLightboxIndex = index;
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden'); // Evita desplazamiento de fondo
+      actualizarContenidoLightbox();
+    }
+
+    function cerrarLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function cambiarImagen(direccion) {
+      actualLightboxIndex = (actualLightboxIndex + direccion + imagenesGaleria.length) % imagenesGaleria.length;
+      actualizarContenidoLightbox();
+    }
+
+    function actualizarContenidoLightbox() {
+      const data = imagenesGaleria[actualLightboxIndex];
+      document.getElementById('lightbox-img').src = data.src;
+      document.getElementById('lightbox-caption').innerText = data.caption;
+    }
+
+    // Calculador interactivo de presupuesto en vivo
+    function calcularPrecio() {
+      const paqueteSelect = document.getElementById('paquete');
+      const opcionSeleccionada = paqueteSelect.options[paqueteSelect.selectedIndex];
+      const costoBase = parseFloat(opcionSeleccionada.getAttribute('data-precio')) || 0;
+
+      let costoExtras = 0;
+      const checkboxes = document.querySelectorAll('.extra-checkbox');
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          costoExtras += parseFloat(cb.getAttribute('data-costo')) || 0;
+        }
+      });
+
+      const totalCalculado = costoBase + costoExtras;
+      document.getElementById('precio-total').innerText = 'L. ' + totalCalculado.toLocaleString();
+    }
+
+    // Lógica para enviar datos filtrados por WhatsApp
+    function procesarWhatsApp() {
+      const nombre = document.getElementById('nombre').value;
+      const telefono = document.getElementById('telefono').value;
+      const evento = document.getElementById('evento').value;
+      const fecha = document.getElementById('fecha').value;
+      const mensaje = document.getElementById('mensaje').value;
+
+      const paqueteSelect = document.getElementById('paquete');
+      const paqueteTexto = paqueteSelect.options[paqueteSelect.selectedIndex].text;
+      const totalEstimado = document.getElementById('precio-total').innerText;
+
+      // Obtener complementos seleccionados
+      let extrasSeleccionados = [];
+      const checkboxes = document.querySelectorAll('.extra-checkbox');
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          const extraText = cb.closest('label').querySelector('span').innerText;
+          extrasSeleccionados.push(extraText);
+        }
+      });
+
+      const listadoExtras = extrasSeleccionados.length > 0 ? extrasSeleccionados.join(', ') : "Ninguno";
+
+      // Mensaje estructurado de WhatsApp
+      const textoPlano =
+        "Hola Fiestas Boutique, acabo de cotizar un evento en su sitio web:\n\n" +
+        "✨ *Detalles de la Solicitud* ✨\n" +
+        "• *Nombre:* " + nombre + "\n" +
+        "• *Teléfono:* " + telefono + "\n" +
+        "• *Tipo de Evento:* " + evento + "\n" +
+        "• *Fecha Solicitada:* " + fecha + "\n\n" +
+        "📋 *Paquete y Extras* 📋\n" +
+        "• *Base:* " + paqueteTexto + "\n" +
+        "• *Adicionales:* " + listadoExtras + "\n\n" +
+        "💰 *Presupuesto Estimado:* " + totalEstimado + "\n\n" +
+        "💭 *Notas y Estilo:* " + mensaje;
+
+      const textoCodificado = encodeURIComponent(textoPlano);
+      window.open("https://wa.me/50497113417?text=" + textoCodificado, "_blank");
+    }
+
+    // Animación fluida de contadores con IntersectionObserver
+    const contadores = document.querySelectorAll('.contador');
+
+    const iniciarContador = (contador) => {
+      let numeroFinal = parseInt(contador.getAttribute('data-numero'));
+      let cantidad = 0;
+      let velocidad = 30;
+      let incremento = Math.ceil(numeroFinal / 100);
+
+      let intervalo = setInterval(() => {
+        cantidad += incremento;
+
+        if (cantidad >= numeroFinal) {
+          contador.innerText = (numeroFinal === 98 ? "%" : "") + numeroFinal.toLocaleString() + (numeroFinal === 98 ? "" : "");
+          if (numeroFinal === 98) {
+            contador.innerText = "98%";
+          }
+          clearInterval(intervalo);
+        } else {
+          contador.innerText = (numeroFinal === 98 ? "%" : "") + cantidad.toLocaleString();
+          if (numeroFinal === 98) {
+             contador.innerText = cantidad + "%";
+          }
+        }
+      }, velocidad);
+    };
+
+    const observadorOptions = {
+      root: null,
+      threshold: 0.3
+    };
+
+    const observador = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          iniciarContador(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observadorOptions);
+
+    contadores.forEach(contador => {
+      observador.observe(contador);
+    });
+
+    // Despliegue interactivo de Acordeón de FAQs
+    function toggleFaq(button) {
+      const activeContent = button.nextElementSibling;
+      const icon = button.querySelector('i');
+      
+      if (activeContent.classList.contains('hidden')) {
+        activeContent.classList.remove('hidden');
+        setTimeout(() => {
+          activeContent.style.maxHeight = '300px';
+        }, 10);
+        icon.classList.add('rotate-180');
+        button.closest('.border').classList.add('border-gold-400/50');
+      } else {
+        activeContent.style.maxHeight = '0px';
+        icon.classList.remove('rotate-180');
+        button.closest('.border').classList.remove('border-gold-400/50');
+        setTimeout(() => {
+          activeContent.classList.add('hidden');
+        }, 300);
+      }
+    }
+
+    // Botón flotante para subir
+    const btt = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        btt.classList.remove('hidden');
+      } else {
+        btt.classList.add('hidden');
+      }
+    });
+
+    btt.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>
